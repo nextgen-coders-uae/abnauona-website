@@ -7,7 +7,7 @@
     "languages": ["ar", "en"],
     "academicYear": "2026/2027",
     "currency": "AED",
-    "themeColor": "#261A55",
+    "themeColor": "#115E59",
     "orderPrefix": "ABN"
   },
 
@@ -55,12 +55,26 @@
     "requireConsent": true
   },
 
+  "_stats": "years = academic years since foundedYear (updates itself every September). Edit the other numbers directly.",
   "stats": [
-    { "id": "years", "value": 5, "suffix": "+" },
-    { "id": "students", "value": 500, "suffix": "+" },
-    { "id": "teachers", "value": 35, "suffix": "+" },
+    { "id": "years", "foundedYear": 2018 },
+    { "id": "students", "value": 3850, "suffix": "+" },
+    { "id": "teachers", "value": 75 },
     { "id": "activities", "value": 12, "suffix": "+" }
   ],
+
+  "_app": "Parents' follow-up app — store links used by the app page, the floating shortcut and the thank-you page.",
+  "app": {
+    "appStore": "https://apps.apple.com/ca/app/%D8%A7%D9%88%D9%84%D9%8A%D8%A7%D8%A1-%D8%A7%D9%85%D9%88%D8%B1-%D8%A7%D8%A8%D9%86%D8%A7%D8%A4%D9%86%D8%A7-%D9%81%D9%8A-%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC/id6670252110",
+    "googlePlay": "https://play.google.com/store/apps/dev?id=5808030958849300406"
+  },
+
+  "_promo": "10th-anniversary surprise popup on the fees page. Set enabled to false to hide it.",
+  "promo": {
+    "enabled": true,
+    "id": "10th-anniversary",
+    "discount": 10
+  },
 
   "fees": {
     "stages": [
@@ -122,7 +136,13 @@
     "sign-night":      { "dir": "photos",  "widths": [480, 800, 1040],        "w": 1040, "h": 590 },
     "column-detail":   { "dir": "photos",  "widths": [400],                   "w": 400,  "h": 1316 },
     "poster-calendar": { "dir": "posters", "widths": [540, 1054],             "w": 1054, "h": 1492 },
-    "poster-fees":     { "dir": "posters", "widths": [480, 678],              "w": 678,  "h": 960 }
+    "poster-fees":     { "dir": "posters", "widths": [480, 678],              "w": 678,  "h": 960 },
+    "app-home":        { "dir": "app",     "widths": [311],                   "w": 311,  "h": 678 },
+    "app-results":     { "dir": "app",     "widths": [311],                   "w": 311,  "h": 678 },
+    "app-schedule":    { "dir": "app",     "widths": [311],                   "w": 311,  "h": 678 },
+    "app-stats":       { "dir": "app",     "widths": [311],                   "w": 311,  "h": 678 },
+    "app-login":       { "dir": "app",     "widths": [311],                   "w": 311,  "h": 678 },
+    "app-splash":      { "dir": "app",     "widths": [311],                   "w": 311,  "h": 675 }
   },
 
   "gallery": [

@@ -4,7 +4,8 @@
  * floating contact buttons, lightbox and analytics consent.
  */
 
-const NAV = ['about', 'programs', 'activities', 'fees', 'calendar', 'gallery', 'news', 'faq', 'contact'];
+// Fees come last on purpose: families get to know the institute before the prices.
+const NAV = ['about', 'programs', 'activities', 'calendar', 'gallery', 'news', 'faq', 'contact', 'fees'];
 
 const FONTS = {
   ar: 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;600;700&display=swap',
@@ -201,7 +202,7 @@ function socialLinks(ctx) {
 function footer(ctx) {
   const { t, url, data, icon, esc, otherLang } = ctx;
   const quick = ['about', 'programs', 'activities', 'gallery', 'news', 'contact'];
-  const parents = ['fees', 'calendar', 'booking', 'faq'];
+  const parents = ['calendar', 'faq', 'app', 'booking', 'fees'];
   const li = (id) => `<li><a href="${url(id)}">${t(id === 'booking' ? 'nav.book' : `nav.${id}`)}</a></li>`;
   return `<footer class="site-footer bg-glyphs-dark">
   <div class="container footer-grid">
@@ -248,7 +249,9 @@ function footer(ctx) {
 /* ---------------------------------------------------------------- overlays */
 function floating(ctx) {
   const { t, icon, data } = ctx;
+  const onApp = ctx.page.id === 'app';
   return `<div class="fab" role="complementary" aria-label="${t('common.chatWhatsapp')}">
+  <a class="fab-btn fab-app" href="${ctx.url('app')}" aria-label="${t('app.shortcutLabel')}"${onApp ? ' aria-current="page"' : ''}>${icon('smartphone')}<span class="fab-label">${t('app.shortcut')}</span></a>
   <a class="fab-btn fab-call" href="tel:${data.contact.callPhone}" aria-label="${t('common.callNow')}">${icon('phone')}</a>
   <a class="fab-btn fab-wa" href="${waLink(ctx, ctx.raw('common.waGreeting'))}" target="_blank" rel="noopener" aria-label="${t('common.chatWhatsapp')}">${icon('whatsapp')}<span class="fab-label">${t('common.whatsapp')}</span></a>
 </div>`;

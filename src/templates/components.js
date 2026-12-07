@@ -2,7 +2,7 @@
 /**
  * Reusable UI components. Each takes the page ctx (see helpers.js) and returns HTML.
  */
-const { lotusColumn, wingedSun, rosetteDivider } = require('./ornaments');
+const { lotusColumn, wingedSun, rosetteDivider, giftSvg } = require('./ornaments');
 const { waLink } = require('./layout');
 
 /* ------------------------------------------------------------------ basics */
@@ -58,13 +58,11 @@ const stageCards = (ctx) => `
 <ul class="stage-grid" role="list">
   ${ctx.data.programs.map((p, i) => {
     const s = ctx.raw(`programs.stages.${p.id}`);
-    const min = Math.min(...feeStagesFor(ctx, p.id).map((f) => f.arabic));
     return `<li class="stage-card tone-${p.tone} reveal" style="--d:${i * 80}ms">
       <div class="stage-card-top">${ctx.icon(p.icon)}<span class="stage-card-num" aria-hidden="true">0${i + 1}</span></div>
       <h3 class="stage-card-title">${ctx.esc(s.name)}</h3>
       <p class="stage-card-grades">${ctx.esc(s.grades)}</p>
       <p class="stage-card-ages">${ctx.icon('user')}${ctx.esc(s.ages)}</p>
-      <p class="stage-card-price"><small>${ctx.t('common.from')}</small> ${ctx.moneyHtml(min)} <small>${ctx.t('common.perYear')}</small></p>
       <a class="stage-card-link" href="${ctx.url('programs')}#${p.id}">${ctx.t('common.learnMore')}<span class="sr-only"> — ${ctx.esc(s.name)}</span> ${ctx.icon('arrow', 'icon-dir')}</a>
     </li>`;
   }).join('')}
@@ -332,7 +330,109 @@ const featureGrid = (ctx, key, cls = '') => `
   </li>`).join('')}
 </ul>`;
 
+/* ------------------------------------------------------------------ 10th-anniversary surprise */
+
+// The sticker keeps the secret until the gift is opened.
+const promoLabel = () => '?';
+
+/** In-page teaser: the animated gift is the button that opens the surprise. */
+const promoTeaser = (ctx) => `
+<section class="promo-teaser-wrap" aria-labelledby="promo-teaser-title">
+  <div class="container">
+    <div class="promo-teaser reveal">
+      <button type="button" class="gift-btn" data-promo-open aria-haspopup="dialog" aria-label="${ctx.t('promo.open')}">
+        ${giftSvg(promoLabel(ctx), 'gift--wiggle')}
+      </button>
+      <div class="promo-teaser-text">
+        <p class="kicker"><span class="cartouche">${ctx.icon('gift')}${ctx.t('promo.kicker')}</span></p>
+        <h2 id="promo-teaser-title">${ctx.t('promo.teaserTitle')}</h2>
+        <p>${ctx.t('promo.teaserText')}</p>
+        <button type="button" class="btn btn-gold" data-promo-open aria-haspopup="dialog">${ctx.icon('gift')}<span>${ctx.t('promo.tap')}</span></button>
+      </div>
+    </div>
+  </div>
+</section>`;
+
+/** Floating gift that stays on screen on the fees page. */
+const promoFab = (ctx) => `
+<button type="button" class="promo-fab" data-promo-open aria-haspopup="dialog" aria-label="${ctx.t('promo.open')}">
+  ${giftSvg(promoLabel(ctx), 'gift--wiggle')}
+  <span class="promo-fab-label">${ctx.t('promo.floatLabel')}</span>
+</button>`;
+
+/** Two-step popup: 1) "tap the gift"  2) the reveal with the discount and contact buttons. */
+const promoDialog = (ctx) => {
+  const { t, raw, icon, esc, data } = ctx;
+  const d = data.promo.discount;
+  const wa = `https://wa.me/${data.contact.whatsapp}?text=${encodeURIComponent(raw('promo.waMessage').replace('{discount}', d))}`;
+  return `
+<dialog class="promo-dialog" id="promo-dialog" aria-labelledby="promo-title">
+  <button type="button" class="promo-close" data-promo-close aria-label="${t('promo.close')}">${icon('close')}</button>
+  <div class="promo-step" data-promo-step="intro">
+    <h2 id="promo-title" class="promo-title">${t('promo.introTitle')}</h2>
+    <p class="promo-text">${t('promo.introText')}</p>
+    <button type="button" class="gift-btn gift-btn--lg" data-promo-reveal aria-label="${t('promo.open')}">${giftSvg(promoLabel(ctx), 'gift--wiggle')}</button>
+    <p class="promo-tap">${icon('gift')}${t('promo.tap')}</p>
+  </div>
+  <div class="promo-step" data-promo-step="reveal" hidden>
+    <div class="promo-confetti" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>
+    <div class="promo-seal"><strong>${d}%</strong><span>${t('promo.badge')}</span></div>
+    <h2 class="promo-title" tabindex="-1">${t('promo.revealTitle', { discount: d })}</h2>
+    <p class="promo-text">${t('promo.revealText', { discount: d })}</p>
+    <ul class="promo-items" role="list">${raw('promo.items').map((x) => `<li>${icon('check')}${esc(x)}</li>`).join('')}</ul>
+    <p class="promo-contact">${icon('phone')}${t('promo.contactText')}</p>
+    <div class="promo-actions">
+      <a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener" data-promo-track>${icon('whatsapp')}<span>${t('promo.wa')}</span></a>
+      <a class="btn btn-ghost" href="tel:${data.contact.callPhone}" data-promo-track>${icon('phone')}<span>${t('promo.call')}</span></a>
+    </div>
+  </div>
+</dialog>`;
+};
+
+/* ------------------------------------------------------------------ parents' app */
+
+/** App Store + Google Play buttons (links come from site.json → app). */
+const storeButtons = (ctx, cls = '') => {
+  const { t, icon, data, esc } = ctx;
+  return `<div class="store-buttons ${cls}">
+  <a class="store-btn" href="${esc(data.app.appStore)}" target="_blank" rel="noopener" data-app-store="ios">
+    ${icon('apple')}<span><small>${t('app.appStore')}</small><strong lang="en">${t('app.appStoreName')}</strong></span>
+  </a>
+  <a class="store-btn" href="${esc(data.app.googlePlay)}" target="_blank" rel="noopener" data-app-store="android">
+    ${icon('googleplay')}<span><small>${t('app.googlePlay')}</small><strong lang="en">${t('app.googlePlayName')}</strong></span>
+  </a>
+</div>`;
+};
+
+/** Two overlapping phone screenshots. */
+const phonePair = (ctx, front, back) => `
+<div class="phone-pair reveal">
+  <div class="phone phone--back">${ctx.img(back, { alt: ctx.raw(`app.screens.${back}`), sizes: '240px' })}</div>
+  <div class="phone phone--front">${ctx.img(front, { alt: ctx.raw(`app.screens.${front}`), sizes: '260px' })}</div>
+</div>`;
+
+/** Home-page teaser for the app (shown before the fees section). */
+const appTeaser = (ctx) => `
+<section class="section app-teaser bg-glyphs" aria-labelledby="app-teaser-title">
+  <div class="container split split--center">
+    ${phonePair(ctx, 'app-home', 'app-stats')}
+    <div class="split-text">
+      ${sectionHead(ctx, { kicker: ctx.t('home.appKicker'), title: ctx.t('home.appTitle'), align: 'start', id: 'app-teaser-title' })}
+      <p class="prose-lead">${ctx.t('home.appText')}</p>
+      <ul class="check-list">${ctx.raw('app.introPoints').map((p) => `<li>${ctx.icon('check')}${ctx.esc(p)}</li>`).join('')}</ul>
+      ${storeButtons(ctx)}
+      <p class="app-more">${btn(ctx, { href: ctx.url('app'), label: ctx.t('home.appCta'), variant: 'ghost', iconEnd: 'arrow' })}</p>
+    </div>
+  </div>
+</section>`;
+
 module.exports = {
+  storeButtons,
+  phonePair,
+  appTeaser,
+  promoTeaser,
+  promoFab,
+  promoDialog,
   sectionHead,
   btn,
   divider,

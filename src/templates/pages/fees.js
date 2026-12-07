@@ -66,6 +66,8 @@ ${c.pageHero(ctx, {
     extra: `<div class="btn-row btn-row--center">${c.btn(ctx, { href: '#fee-calc-section', label: t('fees.calcKicker'), icon: 'wallet' })}${c.btn(ctx, { href: url('booking'), label: t('common.bookNow'), variant: 'outline-light' })}</div>`,
   })}
 
+${data.promo && data.promo.enabled ? c.promoTeaser(ctx) : ''}
+
 <section class="section" aria-labelledby="table-title">
   <div class="container">
     ${c.sectionHead(ctx, { kicker: t('fees.tableKicker'), title: t('fees.tableTitle'), id: 'table-title' })}
@@ -92,12 +94,14 @@ ${c.pageHero(ctx, {
   </div>
 </section>
 
-${c.ctaBand(ctx)}`;
+${c.ctaBand(ctx)}
+${data.promo && data.promo.enabled ? c.promoFab(ctx) + c.promoDialog(ctx) : ''}`;
 
   return {
     body,
-    scripts: ['calculator'],
+    scripts: data.promo && data.promo.enabled ? ['calculator', 'promo'] : ['calculator'],
     client: {
+      promo: data.promo,
       fees: data.fees,
       labels: {
         stages: Object.fromEntries(data.fees.stages.map((s) => [s.id, raw(`stages.${s.id}.name`)])),

@@ -192,6 +192,14 @@
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
+  /* "years" counter follows the calendar: one more every September since the founding year */
+  $$('[data-founded]').forEach(function (el) {
+    var d = new Date();
+    var years = d.getFullYear() - Number(el.getAttribute('data-founded')) + (d.getMonth() >= 8 ? 1 : 0);
+    el.setAttribute('data-count', years);
+    el.textContent = fmt(years);
+  });
+
   /* stat counters */
   var counters = $$('[data-count]');
   if (counters.length && 'IntersectionObserver' in window && !reduceMotion) {

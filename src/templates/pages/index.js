@@ -12,6 +12,7 @@ module.exports = [
   { id: 'activities', path: 'activities/',        render: require('./activities'), priority: 0.7 },
   { id: 'fees',       path: 'fees/',              render: require('./fees'),       priority: 0.9, changefreq: 'monthly' },
   { id: 'calendar',   path: 'calendar/',          render: require('./calendar'),   priority: 0.8, changefreq: 'monthly' },
+  { id: 'app',        path: 'app/',               render: require('./app'),        priority: 0.8 },
   { id: 'gallery',    path: 'gallery/',           render: require('./gallery'),    priority: 0.6 },
   { id: 'booking',    path: 'booking/',           render: require('./booking'),    priority: 0.9 },
   { id: 'thanks',     path: 'booking/thank-you/', render: require('./thanks'),     noindex: true },

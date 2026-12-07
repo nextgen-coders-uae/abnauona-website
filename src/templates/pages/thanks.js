@@ -31,11 +31,20 @@ module.exports = (ctx) => {
         ${raw('thanks.next').map((s, i) => `<li class="reveal" style="--d:${i * 70}ms"><span class="steps-num">${i + 1}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></li>`).join('')}
       </ol>
     </div>
-    <div class="docs-card card reveal">
-      <h2 class="section-title section-title--sm">${icon('file')}${t('thanks.docsTitle')}</h2>
-      <ul class="check-list">${raw('thanks.docs').map((d) => `<li>${icon('check')}${esc(d)}</li>`).join('')}</ul>
-      <p class="note">${icon('info')}${t('thanks.docsNote')}</p>
-      ${c.btn(ctx, { href: url('booking'), label: t('thanks.another'), variant: 'royal', icon: 'users' })}
+    <div class="thanks-side">
+      <div class="app-card card reveal">
+        <span class="app-card-icon" aria-hidden="true">${icon('smartphone')}</span>
+        <h2 class="section-title section-title--sm">${t('thanks.appTitle')}</h2>
+        <p>${t('thanks.appText')}</p>
+        ${c.storeButtons(ctx, 'store-buttons--sm')}
+        <a class="link-arrow" href="${url('app')}">${t('home.appCta')} ${icon('arrow', 'icon-dir')}</a>
+      </div>
+      <div class="docs-card card reveal">
+        <h2 class="section-title section-title--sm">${icon('file')}${t('thanks.docsTitle')}</h2>
+        <ul class="check-list">${raw('thanks.docs').map((d) => `<li>${icon('check')}${esc(d)}</li>`).join('')}</ul>
+        <p class="note">${icon('info')}${t('thanks.docsNote')}</p>
+        ${c.btn(ctx, { href: url('booking'), label: t('thanks.another'), variant: 'royal', icon: 'users' })}
+      </div>
     </div>
   </div>
 </section>`;

@@ -2,7 +2,7 @@
 const c = require('../components');
 
 module.exports = (ctx) => {
-  const { t, raw, icon, esc, url, data, moneyHtml } = ctx;
+  const { t, raw, icon, esc, url, data } = ctx;
 
   const tracks = ['arabic', 'languages'].map((k, i) => `
     <article class="track-card track-card--${k} reveal" style="--d:${i * 100}ms">
@@ -30,16 +30,12 @@ module.exports = (ctx) => {
         <h4 class="program-sub">${t('programs.includes')}</h4>
         <ul class="check-list">${s.points.map((pt) => `<li>${icon('check')}${esc(pt)}</li>`).join('')}</ul>
       </div>
-      <div class="program-fees">
-        <h4 class="program-sub">${t('programs.feesFrom')}</h4>
-        ${feeRows.map((f) => `
-        <div class="program-fee">
-          ${feeRows.length > 1 ? `<p class="program-fee-name">${esc(raw(`stages.${f.id}.name`))}</p>` : ''}
-          <p><span>${t('tracks.arabic')}</span><strong>${moneyHtml(f.arabic)}</strong></p>
-          <p><span>${t('tracks.languages')}</span><strong>${moneyHtml(f.languages)}</strong></p>
-          <p class="program-fee-books"><span>${t('fees.thBooks')}</span><strong>${moneyHtml(f.booksPerTerm)}</strong></p>
-        </div>`).join('')}
+      <div class="program-fees program-cta">
+        <span class="program-cta-icon" aria-hidden="true">${icon('calendar-plus')}</span>
+        <h4 class="program-sub">${t('programs.ctaTitle')}</h4>
+        <p>${t('programs.ctaText')}</p>
         ${c.btn(ctx, { href: `${url('booking')}?stage=${feeRows[0].id}`, label: t('common.bookStage'), icon: 'calendar-plus', size: 'sm' })}
+        <a class="link-arrow" href="https://wa.me/${data.contact.whatsapp}?text=${encodeURIComponent(raw('common.waGreeting'))}" target="_blank" rel="noopener">${icon('whatsapp')}${t('common.chatWhatsapp')}</a>
       </div>
     </article>`;
   }).join('');
@@ -62,7 +58,6 @@ ${c.pageHero(ctx, {
   <div class="container">
     ${c.sectionHead(ctx, { kicker: t('programs.stagesKicker'), title: t('programs.stagesTitle'), id: 'stages-title' })}
     <div class="program-list">${stages}</div>
-    <p class="section-more">${c.btn(ctx, { href: url('fees'), label: t('home.feesCta'), variant: 'ghost', icon: 'wallet' })}</p>
   </div>
 </section>
 

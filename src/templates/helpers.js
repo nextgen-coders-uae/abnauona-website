@@ -124,6 +124,8 @@ function createContext({ lang, dict, data, page, pages, assetUrl, missing }) {
       year: intlDate(iso, { year: 'numeric' }),
     }),
     year: new Date().getFullYear(),
+    /** School years since founding, counting the current one (switches every September). */
+    academicYears: (founded, now = new Date()) => now.getFullYear() - founded + (now.getMonth() >= 8 ? 1 : 0),
   };
 }
 

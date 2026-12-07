@@ -62,9 +62,9 @@ const patternSvg = (color, opacity) => `<svg xmlns="http://www.w3.org/2000/svg" 
 </g></svg>`;
 
 const TONES = {
-  royal:  ['#3B2A7A', '#1E1450'],
-  lapis:  ['#1E3A8A', '#0F2160'],
-  red:    ['#A4243B', '#5E1222'],
+  royal:  ['#0F766E', '#0B3F3C'],
+  lapis:  ['#1D6FB8', '#0E3F6E'],
+  red:    ['#D2553F', '#8A2E1F'],
   gold:   ['#B8891E', '#6E4F0B'],
   copper: ['#7A4A2E', '#3F2414'],
 };
@@ -94,4 +94,41 @@ const placeholderSvg = (symbol, tone = 'royal') => {
 </svg>`;
 };
 
-module.exports = { lotusColumn, wingedSun, rosetteDivider, patternSvg, placeholderSvg };
+/**
+ * Animated gift box (10th-anniversary surprise). Parts are animated with CSS:
+ * .gift-lid bounces / flies open, .gift-spark twinkles. `label` is printed on the sticker.
+ */
+let giftCount = 0;
+const giftSvg = (label, cls = '') => {
+  const n = ++giftCount; // unique gradient ids when the gift appears several times on a page
+  return `<svg class="gift ${cls}" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gift-box-${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE38A"/><stop offset="1" stop-color="#E3A92B"/></linearGradient>
+    <linearGradient id="gift-lid-${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset="1" stop-color="#F0BE45"/></linearGradient>
+  </defs>
+  <ellipse cx="70" cy="128" rx="44" ry="6" fill="#0B3F3C" opacity=".15"/>
+  <g class="gift-body">
+    <rect x="26" y="62" width="88" height="62" rx="8" fill="url(#gift-box-${n})"/>
+    <rect x="62" y="62" width="16" height="62" fill="#0F766E"/>
+    <rect x="26" y="62" width="88" height="7" fill="#C98A14" opacity=".35"/>
+  </g>
+  <g class="gift-lid">
+    <rect x="18" y="44" width="104" height="22" rx="7" fill="url(#gift-lid-${n})"/>
+    <rect x="62" y="44" width="16" height="22" fill="#14A39A"/>
+    <path d="M70 44c-12-17-31-20-31-7 0 9 18 9 31 7z" fill="#14A39A"/>
+    <path d="M70 44c12-17 31-20 31-7 0 9-18 9-31 7z" fill="#0F766E"/>
+    <circle cx="70" cy="43" r="6" fill="#0B5F59"/>
+  </g>
+  <g class="gift-sticker">
+    <circle cx="104" cy="106" r="20" fill="#E4573D" stroke="#fff" stroke-width="3"/>
+    <text x="104" y="112" text-anchor="middle" font-family="Cairo, Inter, system-ui, sans-serif" font-size="17" font-weight="800" fill="#fff">${label}</text>
+  </g>
+  <g class="gift-spark" fill="#F3B93B">
+    <path d="M22 26l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+    <path d="M118 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+    <path d="M124 60l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/>
+  </g>
+</svg>`;
+};
+
+module.exports = { lotusColumn, wingedSun, rosetteDivider, patternSvg, placeholderSvg, giftSvg };

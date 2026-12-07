@@ -21,7 +21,7 @@ module.exports = (ctx) => {
       <p class="hero-lead">${t('hero.lead')}</p>
       <div class="hero-actions">
         ${c.btn(ctx, { href: url('booking'), label: t('hero.ctaBook'), icon: 'calendar-plus', size: 'lg' })}
-        ${c.btn(ctx, { href: url('fees'), label: t('hero.ctaFees'), variant: 'outline-light', iconEnd: 'arrow', size: 'lg' })}
+        ${c.btn(ctx, { href: url('about'), label: t('hero.ctaAbout'), variant: 'outline-light', iconEnd: 'arrow', size: 'lg' })}
       </div>
     </div>
   </div>
@@ -30,11 +30,14 @@ module.exports = (ctx) => {
 <section class="stats-band" aria-label="${t('stats.title')}">
   <div class="container">
     <ul class="stats" role="list">
-      ${data.stats.map((s) => `
+      ${data.stats.map((s) => {
+        const value = s.foundedYear ? ctx.academicYears(s.foundedYear) : s.value;
+        return `
       <li class="stat">
-        <span class="stat-num"><span data-count="${s.value}">${s.value}</span>${esc(s.suffix)}</span>
+        <span class="stat-num"><span data-count="${value}"${s.foundedYear ? ` data-founded="${s.foundedYear}"` : ''}>${ctx.num(value)}</span>${esc(s.suffix || '')}</span>
         <span class="stat-label">${t(`stats.${s.id}`)}</span>
-      </li>`).join('')}
+      </li>`;
+      }).join('')}
     </ul>
   </div>
 </section>
@@ -70,15 +73,51 @@ module.exports = (ctx) => {
   </div>
 </section>
 
-<section class="section section--dark bg-glyphs-dark" aria-labelledby="fees-title">
+<section class="section section--alt" aria-labelledby="calendar-title">
+  <div class="container">
+    ${c.sectionHead(ctx, { kicker: t('home.calendarKicker'), title: t('home.calendarTitle'), id: 'calendar-title' })}
+    <div class="calendar-teaser">
+      ${c.countdown(ctx, 'countdown--card')}
+      ${c.timelineCompact(ctx)}
+    </div>
+    <p class="section-more">${c.btn(ctx, { href: url('calendar'), label: t('home.calendarCta'), variant: 'royal', icon: 'calendar' })}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="gallery-title">
+  <div class="container">
+    ${c.sectionHead(ctx, { kicker: t('home.galleryKicker'), title: t('home.galleryTitle'), id: 'gallery-title' })}
+    ${c.galleryGrid(ctx, { limit: 5 })}
+    <p class="section-more">${c.btn(ctx, { href: url('gallery'), label: t('home.galleryCta'), variant: 'ghost', icon: 'image' })}</p>
+  </div>
+</section>
+
+<section class="section section--alt bg-glyphs" aria-labelledby="testimonials-title">
+  <div class="container">
+    ${c.sectionHead(ctx, { kicker: t('home.testimonialsKicker'), title: t('home.testimonialsTitle'), id: 'testimonials-title' })}
+    ${c.testimonials(ctx)}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="news-title">
+  <div class="container">
+    ${c.sectionHead(ctx, { kicker: t('home.newsKicker'), title: t('home.newsTitle'), id: 'news-title' })}
+    ${c.newsCards(ctx, { limit: 3 })}
+    <p class="section-more">${c.btn(ctx, { href: url('news'), label: t('home.newsCta'), variant: 'ghost', iconEnd: 'arrow' })}</p>
+  </div>
+</section>
+
+${c.appTeaser(ctx)}
+
+<section class="section section--alt bg-glyphs" aria-labelledby="fees-title">
   <div class="container split split--center">
     <div class="split-text">
-      ${c.sectionHead(ctx, { kicker: t('home.feesKicker'), title: t('home.feesTitle'), align: 'start', id: 'fees-title', tone: 'dark' })}
+      ${c.sectionHead(ctx, { kicker: t('home.feesKicker'), title: t('home.feesTitle'), align: 'start', id: 'fees-title' })}
       <p class="prose-lead">${t('home.feesLead', { min: ctx.num(minFee) })}</p>
-      <ul class="pill-list">${raw('home.feesPoints').map((p, i) => `<li>${icon(['card', 'users', 'bus', 'wallet'][i] || 'check')}${esc(p)}</li>`).join('')}</ul>
+      <ul class="check-list">${raw('home.feesPoints').map((p) => `<li>${icon('check')}${esc(p)}</li>`).join('')}</ul>
       <div class="btn-row">
-        ${c.btn(ctx, { href: url('fees'), label: t('home.feesCta'), iconEnd: 'arrow' })}
-        ${c.btn(ctx, { href: url('booking'), label: t('common.bookNow'), variant: 'outline-light' })}
+        ${c.btn(ctx, { href: url('fees'), label: t('home.feesCta'), icon: 'gift' })}
+        ${c.btn(ctx, { href: url('booking'), label: t('common.bookNow'), variant: 'ghost' })}
       </div>
     </div>
     <div class="price-board reveal">
@@ -90,40 +129,6 @@ module.exports = (ctx) => {
         <span class="pb-price pb-price--lang">${moneyHtml(s.languages)}</span>
       </div>`).join('')}
     </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="calendar-title">
-  <div class="container">
-    ${c.sectionHead(ctx, { kicker: t('home.calendarKicker'), title: t('home.calendarTitle'), id: 'calendar-title' })}
-    <div class="calendar-teaser">
-      ${c.countdown(ctx, 'countdown--card')}
-      ${c.timelineCompact(ctx)}
-    </div>
-    <p class="section-more">${c.btn(ctx, { href: url('calendar'), label: t('home.calendarCta'), variant: 'royal', icon: 'calendar' })}</p>
-  </div>
-</section>
-
-<section class="section section--alt" aria-labelledby="gallery-title">
-  <div class="container">
-    ${c.sectionHead(ctx, { kicker: t('home.galleryKicker'), title: t('home.galleryTitle'), id: 'gallery-title' })}
-    ${c.galleryGrid(ctx, { limit: 5 })}
-    <p class="section-more">${c.btn(ctx, { href: url('gallery'), label: t('home.galleryCta'), variant: 'ghost', icon: 'image' })}</p>
-  </div>
-</section>
-
-<section class="section bg-glyphs" aria-labelledby="testimonials-title">
-  <div class="container">
-    ${c.sectionHead(ctx, { kicker: t('home.testimonialsKicker'), title: t('home.testimonialsTitle'), id: 'testimonials-title' })}
-    ${c.testimonials(ctx)}
-  </div>
-</section>
-
-<section class="section section--alt" aria-labelledby="news-title">
-  <div class="container">
-    ${c.sectionHead(ctx, { kicker: t('home.newsKicker'), title: t('home.newsTitle'), id: 'news-title' })}
-    ${c.newsCards(ctx, { limit: 3 })}
-    <p class="section-more">${c.btn(ctx, { href: url('news'), label: t('home.newsCta'), variant: 'ghost', iconEnd: 'arrow' })}</p>
   </div>
 </section>
 

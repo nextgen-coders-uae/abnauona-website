@@ -276,18 +276,18 @@ html[lang="en"] .brand-text strong { font-size: 1rem; letter-spacing: .02em; }
 /* 7. Hero ----------------------------------------------------------------- */
 .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--royal-3); color: var(--light); min-height: min(90vh, 780px); display: grid; align-items: center; }
 .hero-media { position: absolute; inset: 0; z-index: -2; }
-.hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; animation: heroZoom 18s var(--ease) both; }
+.hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; animation: heroZoom 18s var(--ease) both; }
 @keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
 .hero-shade { position: absolute; inset: 0; z-index: -1; background:
-  linear-gradient(var(--grad-start), rgba(11, 63, 60, .9) 0%, rgba(11, 63, 60, .68) 34%, rgba(11, 63, 60, .12) 66%, rgba(11, 63, 60, 0) 80%),
-  linear-gradient(to top, rgba(11, 63, 60, .85) 0%, rgba(11, 63, 60, 0) 32%); }
+  linear-gradient(var(--grad-start), rgba(11, 63, 60, .92) 0%, rgba(11, 63, 60, .7) 38%, rgba(11, 63, 60, .25) 75%),
+  linear-gradient(to top, rgba(11, 63, 60, .95) 0%, rgba(11, 63, 60, 0) 45%); }
 .hero-inner { position: relative; display: grid; gap: 2rem; padding-block: clamp(4rem, 10vh, 7rem) clamp(6rem, 12vh, 8rem); }
 /* Mobile: show the whole façade photo as a banner, text below it (a portrait crop hid most of the building) */
 @media (max-width: 767px) {
   .hero { display: block; min-height: 0; }
   .hero-media { position: relative; inset: auto; z-index: 0; aspect-ratio: 3 / 2; overflow: hidden; }
   .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11, 63, 60, 0) 55%, var(--royal-3) 100%); }
-  .hero-img { object-position: center 45%; }
+  .hero-img { object-position: center 60%; }
   .hero-shade { display: none; }
   .hero-inner { padding-block: .5rem 5.5rem; }
 }

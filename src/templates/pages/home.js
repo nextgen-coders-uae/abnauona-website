@@ -4,12 +4,12 @@ const c = require('../components');
 module.exports = (ctx) => {
   const { t, raw, url, icon, img, data, moneyHtml, esc } = ctx;
   const minFee = Math.min(...data.fees.stages.map((s) => s.arabic));
-  const hero = data.images['facade-night'];
+  const hero = data.images['hero-day'];
 
   const body = `
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-media">
-    ${img('facade-night', { alt: raw('hero.imageAlt'), sizes: '100vw', eager: true, cls: 'hero-img' })}
+    ${img('hero-day', { alt: raw('hero.imageAlt'), sizes: '100vw', eager: true, cls: 'hero-img' })}
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   ${c.lotusColumn('hero-col hero-col--start is-lit')}
@@ -136,7 +136,7 @@ ${c.ctaBand(ctx)}`;
 
   // Preload the LCP hero image with the same srcset the <img> uses.
   const preload = `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${hero.widths
-    .map((w) => `/assets/img/photos/facade-night-${w}.webp ${w}w`)
+    .map((w) => `/assets/img/photos/hero-day-${w}.webp ${w}w`)
     .join(', ')}" imagesizes="100vw">`;
 
   return { body, preload };

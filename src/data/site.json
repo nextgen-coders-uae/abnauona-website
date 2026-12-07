@@ -2,7 +2,7 @@
   "_readme": "ملف البيانات الموحد — عدّل الأسعار والمواعيد وبيانات التواصل من هنا فقط ثم أعد البناء (npm run build). Single source of truth for prices, dates and contacts.",
 
   "site": {
-    "url": "https://abnaona-academy.com",
+    "url": "https://our-children-abroad-institute.com",
     "defaultLang": "ar",
     "languages": ["ar", "en"],
     "academicYear": "2026/2027",

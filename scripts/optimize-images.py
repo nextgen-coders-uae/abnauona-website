@@ -45,8 +45,8 @@ LOGO_CROP = (292, 24, 393, 120)   # the brown mark at the top of the fees poster
 BROWN = (122, 74, 46)
 GOLD_TOP = np.array([243, 208, 110])
 GOLD_BOTTOM = np.array([184, 137, 30])
-LAPIS = (17, 94, 89)
-ROYAL = (15, 118, 110)
+LAPIS = (30, 42, 91)
+ROYAL = (14, 125, 184)
 
 
 def save_webp(img, path, quality=78):
@@ -154,7 +154,7 @@ def export_og(gold):
     top = max(0, (im.height - H) // 2 + 40)
     canvas = im.crop((0, top, W, top + H)).convert("RGBA")
     shade = np.zeros((H, W, 4), np.uint8)
-    shade[..., 0], shade[..., 1], shade[..., 2] = 8, 46, 44
+    shade[..., 0], shade[..., 1], shade[..., 2] = 20, 28, 64
     x = np.linspace(1, 0, W)[None, :]
     shade[..., 3] = (np.clip(0.35 + 0.55 * x, 0, 0.92) * 255).astype(np.uint8)
     canvas.alpha_composite(Image.fromarray(shade, "RGBA"))

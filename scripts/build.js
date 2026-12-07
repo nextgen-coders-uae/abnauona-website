@@ -103,7 +103,7 @@ for (const rel of ['css/main.css', ...fs.readdirSync(path.join(SRC, 'assets', 'j
 const assetUrl = (rel) => `/assets/${rel}${versions[rel] ? `?v=${versions[rel]}` : ''}`;
 
 // Hieroglyph background tiles (light sections / dark sections)
-write('assets/img/pattern-glyphs.svg', patternSvg('#1E2A5B', 0.06));
+write('assets/img/pattern-glyphs.svg', patternSvg('#7A4A2E', 0.09));
 write('assets/img/pattern-glyphs-light.svg', patternSvg('#E3B54A', 0.1));
 
 // Illustrated placeholders for gallery items without a real photo yet
@@ -159,7 +159,7 @@ write('index.html', `<!doctype html>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <script>(function(){var l;try{l=localStorage.getItem('abn-lang')}catch(e){}if(l!=='ar'&&l!=='en')l='${defaultLang}';location.replace('/'+l+'/'+location.search+location.hash)})()</script>
 <noscript><meta http-equiv="refresh" content="0; url=/${defaultLang}/"></noscript>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1E2A5B;color:#F5ECD7;font-family:system-ui,sans-serif;text-align:center}a{color:#E3B54A;margin:0 .75rem;font-size:1.1rem}</style>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#115E59;color:#F5ECD7;font-family:system-ui,sans-serif;text-align:center}a{color:#E3B54A;margin:0 .75rem;font-size:1.1rem}</style>
 </head>
 <body>
 <main>
